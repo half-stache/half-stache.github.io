@@ -53,7 +53,7 @@ export const projects: Project[] = [
     slug: 'riverstock',
     title: 'Riverstock',
     kind: 'Hydrology model, in progress',
-    text: 'Riverstock is a model of the Little Red River below Greers Ferry Dam. It answers one question: how deep will the river be at your access point, at the hour you plan to be standing in it? The model and data pipeline are built and tested, and the API and apps come next. One finding already matters. The release wave reaches Ramsey Access in a median of twelve hours, not the eight hours anglers repeat.',
+    text: 'Riverstock is a model of the Little Red River below Greers Ferry Dam. It answers one question: how deep will the river be at your access point, at the hour you plan to be standing in it? The model and data pipeline are built and tested, and the API and apps come next.',
     media: {},
     since: '2026',
     status: 'Model and data pipeline built, app in progress',

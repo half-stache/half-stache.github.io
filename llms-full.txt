@@ -38,7 +38,7 @@ The website carries a research page with an anonymized dataset from the sensitiv
 
 Hydrology model, in progress
 
-Riverstock is a model of the Little Red River below Greers Ferry Dam. It answers one question: how deep will the river be at your access point, at the hour you plan to be standing in it? The model and data pipeline are built and tested, and the API and apps come next. One finding already matters. The release wave reaches Ramsey Access in a median of twelve hours, not the eight hours anglers repeat.
+Riverstock is a model of the Little Red River below Greers Ferry Dam. It answers one question: how deep will the river be at your access point, at the hour you plan to be standing in it? The model and data pipeline are built and tested, and the API and apps come next.
 
 It is a Python model on PostgreSQL with TimescaleDB, fed by the USGS water data API, the Corps of Engineers, and the power administration’s generation schedule.
 
