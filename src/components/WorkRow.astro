@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { Project } from '../data/projects';
-import RiverDiagram from './RiverDiagram.astro';
 import AppStoreBadge from './AppStoreBadge.astro';
 
 interface Props { project: Project; index: number }
@@ -19,8 +18,7 @@ const iconImg = pick(icon);
 const plainLink = link && link.url !== appStore ? link : undefined;
 ---
 <article class="project" id={project.slug}>
-  <div class="project__media" data-reveal>
-    {media.special === 'river' && <RiverDiagram />}
+  {(phones.length > 0 || image) && <div class="project__media" data-reveal>
     {phones.length > 0 && (
       <div class="phones">
         {phones.map((ph, i) => (
@@ -35,7 +33,7 @@ const plainLink = link && link.url !== appStore ? link : undefined;
         <Image src={image} alt={`The ${title} website`} widths={[720, 1200, 1600]} sizes="(min-width: 76rem) 76rem, 100vw" loading={index === 0 ? 'eager' : 'lazy'} />
       </div>
     )}
-  </div>
+  </div>}
   <div class="project__text" data-reveal>
     <div>
       {iconImg && <Image class="project__icon" src={iconImg} alt={`The ${title} app icon`} width={96} height={96} loading="lazy" />}

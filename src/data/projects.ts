@@ -9,7 +9,7 @@ export type Project = {
   link?: { label: string; url: string };
   aside?: string;
   icon?: string;
-  media: { image?: string; phones?: string[]; special?: 'river' };
+  media: { image?: string; phones?: string[] };
   // The project page.
   since: string;
   status: string;
@@ -18,8 +18,6 @@ export type Project = {
   appStore?: string;
   more: string[];
   shots: Shot[];
-  figure?: { stem: string; alt: string; caption: string };
-  wave?: boolean;
 };
 
 export const projects: Project[] = [
@@ -56,23 +54,15 @@ export const projects: Project[] = [
     title: 'Riverstock',
     kind: 'Hydrology model, in progress',
     text: 'Riverstock is a model of the Little Red River below Greers Ferry Dam. It answers one question: how deep will the river be at your access point, at the hour you plan to be standing in it? The model and data pipeline are built and tested, and the API and apps come next. One finding already matters. The release wave reaches Ramsey Access in a median of twelve hours, not the eight hours anglers repeat.',
-    media: { special: 'river' },
+    media: {},
     since: '2026',
     status: 'Model and data pipeline built, app in progress',
     platforms: ['Server', 'iPhone, in progress', 'Raspberry Pi display, in progress'],
     built: ['Python', 'PostgreSQL and TimescaleDB', 'SwiftUI'],
     more: [
-      'The reach below the dam has two gauged points, the dam tailwater and Dewey at mile 29.5, and every access people fish from sits between them. The model routes each generation release down the river and gives each access a discharge, an arrival time, and a wadeability class with the discharge printed beside it, because the wadeable threshold is still being measured.',
-      'Water temperature is measured at the same two points. Between them the model draws a straight line and says so, and the measured means show why that is only a start: the river warms toward Dewey in summer and runs colder there in winter.',
-      'It is a Python model on PostgreSQL with TimescaleDB, fed by the USGS water data API, the Corps of Engineers, and the power administration’s generation schedule. The figure below is from the model’s own documentation: three ways to join the two measured points, why a curve in distance alone is wrong, and how the chosen kernel’s peak compares with the measured peak at Dewey.',
+      'It is a Python model on PostgreSQL with TimescaleDB, fed by the USGS water data API, the Corps of Engineers, and the power administration’s generation schedule.',
     ],
     shots: [],
-    wave: true,
-    figure: {
-      stem: 'riverstock-interior-peak',
-      alt: 'Three charts from the Riverstock documentation: three ways to join the two measured points, peak discharge against miles below the dam for release blocks of two to ten hours, and the kernel peak divided by the measured peak at Dewey for each analogue cell',
-      caption: 'The interior peak, from the Riverstock documentation. Every trout-reach access is ungauged, and these figures are the evidence that decided how the gap between the two measured points is filled.',
-    },
   },
   {
     slug: 'lavarise',

@@ -32,7 +32,7 @@ Content lives in four files and nowhere else:
 - `src/data/about.ts`: the About section, three paragraphs in Sam's voice.
 - `src/data/projects.ts`: one object per project with a kind, one paragraph, one link, an icon, and image stems,
   plus the project page: since, status, platforms, built with, the App Store link, the extra paragraphs, the full
-  screenshot set with alt text, and for Riverstock the figure and the wave animation.
+  screenshot set with alt text.
 - `src/data/home.ts`: the Work line, the Music paragraph, and the How I work section.
 
 Images are in `src/assets/work/` as WebP and are referenced by file stem. Astro emits the responsive sizes.
@@ -81,7 +81,6 @@ Store listing points at it.
 | LavaRise screens and icon | `half-stache/speedRecurse` `fastlane/screenshots/en-US` and `icon.png` (February 2026 release set; nothing newer exists) |
 | Hutch's RV Park | `half-stache/hutchrv`, built locally with placeholder Keystatic env and captured |
 | Elrod Construction | `half-stache/elrodconstructionservices`, built locally and captured. Recaptured 2026-10-10 after the company's 2026 logo was installed there (that repo's PR #2); its GitHub Actions deploy is blocked like this one's, so Sam publishes it with `wrangler pages deploy dist` from his Mac |
-| Riverstock diagram | drawn from `half-stache/Riverstock` `docs/data/access-points.csv` |
 
 The build container cannot reach the App Store, Apple's image servers, Spotify, or YouTube. Everything has to
 come from a repository or from Sam.
@@ -115,11 +114,9 @@ profile repository and push. The profile fields, avatar, and the pin for this re
 
 The README carries four animated pieces, stored in that repository's `media/` folder and linked by raw URL:
 the hero current with the mark as a looping GIF, VectorShield and LavaRise phone loops built from the same
-screenshot sets the site uses, and the Riverstock release wave as an animated SVG timed by the model's hours, one loop
-per month, with the water temperature at the wave: measured monthly means at the two USGS sensors (dam tailwater,
-Dewey) from Riverstock docs/17, a straight line between them, labelled as such. When a piece changes, bump the `?v=`
-query on its URL in the README so GitHub's image cache refreshes.
-`scripts/readme-media/` here regenerates all four (see its README); the SVG and the phone loops reproduce byte
+screenshot sets the site uses, and the Riverstock animation. The Riverstock generator is no longer in this
+repository. When a piece changes, bump the `?v=` query on its URL in the README so GitHub's image cache refreshes.
+`scripts/readme-media/` here regenerates the other three (see its README); the phone loops reproduce byte
 for byte, the hero GIF depends on the capture. Keep each GIF under about 3 MB for GitHub's image proxy.
 
 ## Open items

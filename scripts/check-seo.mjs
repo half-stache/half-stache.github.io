@@ -52,7 +52,7 @@ for (const page of pages) {
 
   const imgs = tags(html, 'img');
   const noAlt = imgs.filter((t) => !attr(t, 'alt'));
-  check(imgs.length > 0 && noAlt.length === 0, `every <img> has a non-empty alt (${imgs.length} images)`);
+  check(noAlt.length === 0, `every <img> has a non-empty alt (${imgs.length} images)`);
   const noSize = imgs.filter((t) => !attr(t, 'width') || !attr(t, 'height'));
   check(noSize.length === 0, 'every <img> has width and height');
 

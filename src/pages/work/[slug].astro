@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import AppStoreBadge from '../../components/AppStoreBadge.astro';
-import RiverDiagram from '../../components/RiverDiagram.astro';
 import { projects } from '../../data/projects';
 import { site } from '../../data/site';
 
@@ -15,7 +14,7 @@ const index = projects.findIndex((p) => p.slug === Astro.params.slug);
 const project = projects[index];
 const prev = projects[(index + projects.length - 1) % projects.length];
 const next = projects[(index + 1) % projects.length];
-const { title, kind, text, more, link, appStore, icon, since, status, platforms, built, shots, figure, wave } = project;
+const { title, kind, text, more, link, appStore, icon, since, status, platforms, built, shots } = project;
 const plainLink = link && link.url !== appStore ? link : undefined;
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/work/*.webp', { eager: true });
@@ -24,7 +23,6 @@ const iconImg = pick(icon);
 const phones = shots.filter((s) => s.kind === 'phone').map((s) => ({ ...s, img: pick(s.stem)! })).filter((s) => s.img);
 const watch = shots.filter((s) => s.kind === 'watch').map((s) => ({ ...s, img: pick(s.stem)! })).filter((s) => s.img);
 const desktops = shots.filter((s) => s.kind === 'desktop').map((s) => ({ ...s, img: pick(s.stem)! })).filter((s) => s.img);
-const figureImg = figure ? pick(figure.stem) : undefined;
 
 // The meta description is the first two sentences of the project's own paragraph.
 const description = text.split(/(?<=\.)\s+/).slice(0, 2).join(' ');
@@ -91,18 +89,9 @@ const graph = [
       </div>
     </section>
 
-    {(wave || phones.length > 0 || watch.length > 0 || desktops.length > 0 || figureImg) && (
+    {(phones.length > 0 || watch.length > 0 || desktops.length > 0) && (
       <section class="section" aria-label={`${title} screens`}>
         <div class="wrap page-media">
-          {wave && (
-            <div class="wave">
-              <div class="wave__motion">
-                <img src="/media/riverstock-wave.svg" width="800" height="384" alt="A release wave travelling down the Little Red River from Greers Ferry Dam to Ramsey Access, arriving at each access point at the hour the model estimates, with the water temperature at the wave for each month of the year" loading="lazy" />
-              </div>
-              <div class="wave__still"><RiverDiagram /></div>
-              <p class="caption">The release wave, one loop per month. Water temperature is measured at the dam and at Dewey; between them it is a straight line.</p>
-            </div>
-          )}
           {phones.length > 0 && (
             <div class="shots shots--phones">
               {phones.map((s) => (
@@ -130,12 +119,6 @@ const graph = [
                 </figure>
               ))}
             </div>
-          )}
-          {figure && figureImg && (
-            <figure class="figure">
-              <Image src={figureImg} alt={figure.alt} widths={[800, 1200, 1600]} sizes="(min-width: 76rem) 76rem, 100vw" loading="lazy" />
-              <figcaption class="caption">{figure.caption}</figcaption>
-            </figure>
           )}
         </div>
       </section>

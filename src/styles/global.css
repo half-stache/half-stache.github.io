@@ -138,10 +138,7 @@ a:hover { text-decoration-color: var(--red); }
 }
 .project__icon { width: 64px; height: 64px; border-radius: 14px; margin-bottom: var(--space-s); border: 1px solid var(--line); }
 
-/* Riverstock diagram */
-.diagram { min-width: 0; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); padding: var(--space-m); }
 .project__media, .project__text { min-width: 0; }
-.diagram svg { width: 100%; height: auto; }
 
 /* Music */
 .music { display: grid; gap: var(--space-l); align-items: start; }
@@ -272,10 +269,6 @@ a:hover { text-decoration-color: var(--red); }
 .figure { margin: 0; display: grid; gap: var(--space-s); max-width: 64rem; }
 .figure img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
 .caption { font-size: var(--step--1); color: var(--ink-2); max-width: var(--measure); }
-.wave { display: grid; gap: var(--space-s); }
-.wave__motion img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
-.wave__still { display: none; }
-@media (prefers-reduced-motion: reduce) { .wave__motion { display: none; } .wave__still { display: block; } }
 .pager { padding-block: var(--space-xl); }
 .pager__in { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m); }
 .pager__link { display: grid; gap: 0.3rem; text-decoration: none; }
