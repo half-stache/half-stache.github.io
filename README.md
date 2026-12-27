@@ -1,67 +1,61 @@
+<p align="center">
+  <img src="docs/brand/readme-banner.svg" alt="half-stache.github.io: public portfolio, project pages, brand sheet, and llms.txt index." width="100%">
+</p>
+<p align="center">
+  <img src="docs/brand/badges/stack.svg" alt="stack: Astro">&nbsp;
+  <img src="docs/brand/badges/host.svg" alt="host: GitHub Pages">&nbsp;
+  <img src="docs/brand/badges/seo.svg" alt="seo: check:seo">&nbsp;
+  <img src="docs/brand/badges/hygiene.svg" alt="hygiene: zero Actions">
+</p>
+
 # half-stache.github.io
 
-Sam's portfolio and public hub. Static site built with [Astro](https://astro.build), deployed to GitHub Pages.
+Sam's portfolio and public hub. Static site built with [Astro](https://astro.build) and published to GitHub Pages at [half-stache.github.io](https://half-stache.github.io).
 
-Live: https://half-stache.github.io
-
-## Run it locally
-
-```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # static output in dist/
-npm run preview  # serve dist/ locally
-npm run check    # type-check .astro and .ts files
-npm run check:seo  # after a build: headings, alt text, structured data, llms files
-```
+## Run locally
 
 Requires Node 22 (see `.nvmrc`).
 
+```bash
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # static output in dist/
+npm run preview    # serve dist/ locally
+npm run check      # type-check .astro and .ts files
+npm run check:seo  # after a build: headings, alt text, JSON-LD, llms files
+```
+
 ## Add or edit a project
 
-Projects live in `src/data/projects.ts`, one object each: title, kind, status, a single line, links, a note,
-up to three short facts for the "more" panel, and image stems. Screenshots go in `src/assets/work/` as WebP
-(desktop about 1600 px wide, phone about 800 px) and are referenced by file stem.
+Projects live in `src/data/projects.ts`, one object each, carrying title, kind, status, one-line summary, links, note, up to three short facts for the "more" panel, and image stems. Place screenshots in `src/assets/work/` as WebP (around 1600 px wide for desktop, 800 px for phone) and reference them by file stem.
 
-The Work line, the Music paragraph, and the How I work section live in `src/data/home.ts`.
+The Work line, Music paragraph, and How I work section live in `src/data/home.ts`. Site-wide facts (name, company, email, description) live in `src/data/site.ts`.
 
-House rules for copy: no em dashes, no bragging, specific numbers, honest status. Nothing unfinished goes on the site.
+Copy rules. No em dashes, no bragging, specific numbers, honest status. Keep unfinished work off the site.
 
-## Site-wide facts
+## Search and AI indexing
 
-Name, company, email, and the site description live in `src/data/site.ts`.
-
-## For search engines and AI assistants
-
-The home page carries JSON-LD (a ProfilePage whose main entity is the Person, the company, the site, and the
-two apps), the profile links carry `rel="me"`, and `public/llms.txt` is the short summary. `/llms-full.txt` is
-the whole home page as Markdown, generated at build time by `src/pages/llms-full.txt.ts` from the data files,
-so it never needs editing by hand. `npm run check:seo` checks all of this against `dist/`.
+The home page emits JSON-LD (`ProfilePage` linking the person, company, site, and apps), marks profile links with `rel="me"`, and serves a short summary at `public/llms.txt`. `src/pages/llms-full.txt.ts` builds `/llms-full.txt` from the data files at compile time, so you do not edit it by hand. `npm run check:seo` checks all of these against `dist/`.
 
 ## The mark
 
-`src/components/Mark.astro` draws the half-stache mark (left half red, right half paper, dark outline).
-`public/favicon.svg` and `public/media/mark.svg` are standalone copies of the same path. To replace it with a traced
-version of the real mustache, update the `d` attribute in all three places.
+`src/components/Mark.astro` draws the half-stache mark (red left, paper right, dark outline). `public/favicon.svg` and `public/media/mark.svg` hold standalone copies of the same path. Keep the mark unflipped and unrecolored. If you swap in a traced mustache, update the `d` path in all three files.
 
-## Deployment
+## Deploy
 
-The site is served by GitHub Pages from the root of the `main` branch, with no GitHub Actions involved.
+GitHub Pages serves the root of `main` with no GitHub Actions.
 
 ```bash
-npm run publish   # builds, then copies dist/ to the repository root and writes .nojekyll
+npm run publish   # builds, copies dist/ to the repo root, writes .nojekyll
 git add -A && git commit -m "Publish" && git push origin main
 ```
 
-`index.html`, `404.html`, `_astro/`, `brand/`, `media/`, `favicon.svg`, `llms.txt`, `robots.txt`, and the sitemap
-files at the root are build output. Do not edit them by hand; change the source and publish again.
+`index.html`, `404.html`, `_astro/`, `brand/`, `media/`, `favicon.svg`, `llms.txt`, `robots.txt`, and the sitemaps at the root are build output. Edit the source files and publish again instead of editing output by hand.
 
 ## LavaRise privacy policy
 
-`public/privacy.html` is served unchanged at `/privacy.html`. Do not move or rename it; the App Store listing links to it.
+`public/privacy.html` serves unchanged at `/privacy.html`. The App Store listing links to it, so do not move or rename it.
 
 ## Project pages and share images
 
-Each project in `src/data/projects.ts` also builds a page at `/work/<slug>/` from the same object. After a build,
-`NODE_PATH=$(npm root -g) node scripts/og-images.cjs` renders a share image per project into `public/media/`.
-`npm run check:seo` checks every page, including the project pages.
+Each entry in `src/data/projects.ts` also generates `/work/<slug>/`. After a build, run `NODE_PATH=$(npm root -g) node scripts/og-images.cjs` to render per-project share images into `public/media/`. `npm run check:seo` verifies every generated page.
